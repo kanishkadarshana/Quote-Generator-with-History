@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KANISHANA | Little Moments, Big Inspiration</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Floating Decorations -->
+    <div class="floating-decor decor-one">✿</div>
+    <div class="floating-decor decor-two">♡</div>
+    <div class="floating-decor decor-three">✧</div>
+    <div class="floating-decor decor-four">☁</div>
+
+    <!-- Navigation -->
+    <header>
+        <div class="logo">Kanishana<span>.</span></div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#mood-section">My Mood</a>
+            <a href="#quote-section">Quotes</a>
+            <a href="#history">History</a>
+        </nav>
+    </header>
+
+
+    <main id="home">
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">A LITTLE MOMENT FOR YOURSELF</p>
+
+                <h1>
+                    Find a little
+                    <span>inspiration</span>
+                    every day.
+                </h1>
+
+                <p class="hero-description">
+                    Life has beautiful moments, difficult days
+                    and everything in between. Find a few
+                    comforting words for whatever you're feeling.
+                </p>
+
+                <a href="#mood-section" class="explore-btn">
+                    Explore Your Feelings ✨
+                </a>
+
+            </div>
+
+            <div class="hero-image">
+                <img
+                    src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1000"
+                    alt="Warm and cozy coffee shop">
+            </div>
+
+        </section>
+
+
+        <!-- Mood Selection Section -->
+        <section class="mood-section" id="mood-section">
+
+            <p class="section-label">A LITTLE LOVE FOR YOUR SOUL</p>
+
+            <h2>How is your heart feeling today?</h2>
+
+            <p class="mood-description">
+                Every emotion deserves to be understood.
+                Choose your mood and let us find the words you need.
+            </p>
+
+
+            <div class="mood-container">
+
+                <button class="mood-card" data-mood="happy">
+                    <span class="mood-emoji">😊</span>
+                    <span class="mood-name">Happy</span>
+                    <small>Celebrate your joy</small>
+                </button>
+
+                <button class="mood-card" data-mood="sad">
+                    <span class="mood-emoji">🥺</span>
+                    <span class="mood-name">Sad</span>
+                    <small>A little comfort</small>
+                </button>
+
+                <button class="mood-card" data-mood="stressed">
+                    <span class="mood-emoji">😰</span>
+                    <span class="mood-name">Stressed</span>
+                    <small>Take a deep breath</small>
+                </button>
+
+                <button class="mood-card" data-mood="motivated">
+                    <span class="mood-emoji">💪</span>
+                    <span class="mood-name">Motivated</span>
+                    <small>Keep moving forward</small>
+                </button>
+
+                <button class="mood-card" data-mood="lonely">
+                    <span class="mood-emoji">🤍</span>
+                    <span class="mood-name">Lonely</span>
+                    <small>You are not alone</small>
+                </button>
+
+                <button class="mood-card" data-mood="confused">
+                    <span class="mood-emoji">😵‍💫</span>
+                    <span class="mood-name">Confused</span>
+                    <small>Find your clarity</small>
+                </button>
+
+                <button class="mood-card" data-mood="grateful">
+                    <span class="mood-emoji">🙏</span>
+                    <span class="mood-name">Grateful</span>
+                    <small>Count your blessings</small>
+                </button>
+
+                <button class="mood-card" data-mood="peaceful">
+                    <span class="mood-emoji">🧘</span>
+                    <span class="mood-name">Peaceful</span>
+                    <small>Enjoy the little things</small>
+                </button>
+
+            </div>
+
+
+            <p id="selected-mood">
+                Choose the feeling that describes you.
+            </p>
+
+            <button id="find-mood-quote" class="mood-submit">
+                Find My Quote <span>✧</span>
+            </button>
+
+        </section>
+
+
+        <!-- Quote Display Section -->
+        <section class="quote-section" id="quote-section">
+
+            <p class="section-label">YOUR DAILY DOSE OF HAPPINESS</p>
+
+            <h2>A thought to warm your heart</h2>
+
+            <div class="quote-card">
+
+                <div class="quote-decoration">“</div>
+
+                <p id="quote-text">
+                    Every beautiful day begins with a little hope.
+                </p>
+
+                <p id="quote-author">
+                    — Your daily inspiration
+                </p>
+
+                <button id="generate-btn">
+                    Generate New Quote
+                    <span>✧</span>
+                </button>
+
+                <p id="message"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Inspirational Image Section -->
+        <section class="inspiration-section">
+
+            <div class="inspiration-image">
+                <img
+                    src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=1000"
+                    alt="Cozy coffee and peaceful morning">
+            </div>
+
+            <div class="inspiration-content">
+
+                <p class="section-label">A GENTLE REMINDER</p>
+
+                <h2>You deserve the same kindness you give to others.</h2>
+
+                <p>
+                    Be patient with yourself. Your journey is special,
+                    your feelings matter and your little steps count.
+                </p>
+
+                <span class="inspiration-decoration">♡</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- Quote History Section -->
+        <section class="history-section" id="history">
+
+            <p class="section-label">LITTLE MOMENTS TO REMEMBER</p>
+
+            <h2>Your Quote Collection</h2>
+
+            <p class="history-description">
+                Keep the words that make your heart smile.
+            </p>
+
+            <div id="history-list" class="history-list">
+
+                <p class="empty-message">
+                    Your beautiful moments will appear here.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Closing Section -->
+        <section class="closing-section">
+
+            <div class="closing-decor">☕ &nbsp; ✿ &nbsp; ♡</div>
+
+            <h2>Slow down. Breathe. Believe.</h2>
+
+            <p>
+                Beautiful things take time.
+                Enjoy every little moment.
+            </p>
+
+            <a href="#home" class="back-to-top">
+                Back to the beginning ↑
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p class="footer-logo">KANISHANA.</p>
+
+        <p>Little Moments, Big Inspiration</p>
+
+        <p class="footer-small">
+            Made with love, warmth and a little bit of magic.
+        </p>
+
+        <p class="copyright">
+            © 2026 KANISHANA. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,957 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --cream: #F8F0E6;
+    --peach: #EBC4B2;
+    --caramel: #C28B67;
+    --coffee: #79543D;
+    --dark: #493528;
+    --white: #FFFCF8;
+    --soft-pink: #F3DDD5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+/* HEADER */
+
+header {
+    width: 100%;
+    padding: 22px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 252, 248, 0.95);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--coffee);
+}
+
+.logo span {
+    color: var(--caramel);
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--caramel);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 650px;
+    padding: 70px 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+}
+
+.hero-content {
+    flex: 1;
+    animation: fadeUp 1s ease;
+}
+
+.eyebrow,
+.section-label {
+    color: var(--caramel);
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 6vw, 76px);
+    line-height: 1.2;
+    margin: 25px 0;
+    color: var(--dark);
+}
+
+.hero h1 span {
+    color: var(--caramel);
+    font-style: italic;
+}
+
+.hero-description {
+    max-width: 430px;
+    line-height: 2;
+    font-size: 14px;
+    color: #826B5B;
+    margin-bottom: 35px;
+}
+
+.explore-btn {
+    display: inline-block;
+    background: var(--coffee);
+    color: white;
+    padding: 15px 28px;
+    border-radius: 35px;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.explore-btn:hover {
+    background: var(--caramel);
+    transform: translateY(-4px);
+}
+
+.hero-image {
+    flex: 1;
+    max-width: 490px;
+    height: 470px;
+    overflow: hidden;
+    border-radius: 190px 190px 25px 25px;
+    box-shadow: 0 20px 45px rgba(87, 59, 40, 0.15);
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s;
+}
+
+.hero-image:hover img {
+    transform: scale(1.07);
+}
+
+/* MOOD SECTION */
+
+.mood-section {
+    padding: 100px 8%;
+    text-align: center;
+    background: #F1E4D6;
+}
+
+.mood-section h2,
+.quote-section h2,
+.history-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 46px);
+    margin: 20px 0;
+    color: var(--coffee);
+}
+
+.mood-description {
+    max-width: 580px;
+    margin: 0 auto 45px;
+    color: #927A68;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.mood-container {
+    max-width: 900px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.mood-card {
+    border: 1px solid #E9D6C4;
+    background: var(--white);
+    padding: 25px 12px;
+    min-height: 165px;
+    border-radius: 20px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: var(--coffee);
+    font-family: inherit;
+    transition: 0.3s ease;
+    box-shadow: 0 7px 20px rgba(87, 59, 40, 0.04);
+}
+
+.mood-card:hover {
+    transform: translateY(-8px);
+    background: #FFF6ED;
+    border-color: var(--caramel);
+    box-shadow: 0 12px 25px rgba(87, 59, 40, 0.12);
+}
+
+.mood-card.selected {
+    background: #E8C7B2;
+    border: 2px solid var(--coffee);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(87, 59, 40, 0.15);
+}
+
+.mood-emoji {
+    font-size: 36px;
+    transition: transform 0.3s;
+}
+
+.mood-card:hover .mood-emoji {
+    transform: scale(1.2) rotate(-5deg);
+}
+
+.mood-name {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.mood-card small {
+    font-size: 10px;
+    color: #A18470;
+}
+
+#selected-mood {
+    margin: 30px 0 20px;
+    color: var(--coffee);
+    font-size: 14px;
+    min-height: 22px;
+}
+
+.mood-submit {
+    background: var(--coffee);
+    color: white;
+    padding: 16px 35px;
+    border: none;
+    border-radius: 35px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 8px 20px rgba(87, 59, 40, 0.15);
+}
+
+.mood-submit:hover {
+    background: var(--caramel);
+    transform: translateY(-4px);
+}
+
+.mood-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* QUOTE SECTION */
+
+.quote-section {
+    padding: 100px 8%;
+    text-align: center;
+    background: #F8F0E6;
+}
+
+.quote-card {
+    position: relative;
+    max-width: 760px;
+    margin: 45px auto 0;
+    background: var(--white);
+    padding: 65px 45px;
+    border-radius: 25px;
+    box-shadow: 0 15px 45px rgba(87, 59, 40, 0.09);
+    border: 1px solid #EBD9C7;
+}
+
+.quote-decoration {
+    font-family: 'Playfair Display', serif;
+    font-size: 90px;
+    color: var(--peach);
+    height: 65px;
+}
+
+#quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(23px, 4vw, 34px);
+    line-height: 1.6;
+    color: var(--coffee);
+    margin: 20px 0;
+}
+
+#quote-author {
+    color: var(--caramel);
+    font-size: 14px;
+    margin: 20px 0 30px;
+}
+
+#generate-btn {
+    background: var(--coffee);
+    color: white;
+    border: none;
+    padding: 16px 30px;
+    border-radius: 35px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+#generate-btn:hover {
+    background: var(--caramel);
+    transform: translateY(-3px);
+}
+
+#generate-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#message {
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--coffee);
+}
+
+/* INSPIRATION SECTION */
+
+.inspiration-section {
+    display: flex;
+    align-items: center;
+    gap: 65px;
+    padding: 90px 10%;
+    background: #EAD6C4;
+}
+
+.inspiration-image {
+    flex: 1;
+    height: 380px;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.inspiration-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.6s;
+}
+
+.inspiration-image:hover img {
+    transform: scale(1.06);
+}
+
+.inspiration-content {
+    flex: 1;
+}
+
+.inspiration-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.4;
+    color: var(--coffee);
+    margin: 20px 0;
+}
+
+.inspiration-content p {
+    color: #826B5B;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.inspiration-decoration {
+    display: inline-block;
+    margin-top: 25px;
+    font-size: 45px;
+    color: var(--caramel);
+}
+
+/* HISTORY */
+
+.history-section {
+    padding: 100px 9%;
+    text-align: center;
+}
+
+.history-description {
+    color: #927A68;
+    font-size: 14px;
+    margin-bottom: 40px;
+}
+
+.history-list {
+    max-width: 900px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.history-card {
+    background: var(--white);
+    padding: 30px;
+    text-align: left;
+    border-radius: 18px;
+    border: 1px solid #EAD8C8;
+    box-shadow: 0 8px 25px rgba(87, 59, 40, 0.05);
+    transition: 0.3s;
+    animation: fadeUp 0.5s ease;
+}
+
+.history-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(87, 59, 40, 0.10);
+}
+
+.history-card p {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--coffee);
+    margin-bottom: 15px;
+}
+
+.history-card h4 {
+    color: var(--caramel);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.history-card small {
+    display: block;
+    margin-top: 12px;
+    color: #A58F7D;
+    font-size: 11px;
+}
+
+.empty-message {
+    grid-column: 1 / -1;
+    color: #927A68;
+    padding: 40px;
+}
+
+/* CLOSING SECTION */
+
+.closing-section {
+    background: #E7C7AF;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.closing-decor {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.closing-section h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--coffee);
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.closing-section p {
+    color: #79543D;
+    font-size: 13px;
+}
+
+.back-to-top {
+    display: inline-block;
+    margin-top: 25px;
+    color: var(--coffee);
+    text-decoration: none;
+    font-size: 13px;
+    border-bottom: 1px solid var(--coffee);
+    padding-bottom: 5px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #493528;
+    color: #F8EDE1;
+    padding: 35px 20px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+}
+
+.footer-small {
+    color: #D4BBA5;
+}
+
+.copyright {
+    margin-top: 15px;
+    font-size: 10px;
+    color: #BBA28F;
+}
+
+/* FLOATING DECORATIONS */
+
+.floating-decor {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1;
+    color: var(--caramel);
+    opacity: 0.45;
+    animation: float 5s ease-in-out infinite;
+}
+
+.decor-one {
+    top: 22%;
+    left: 3%;
+    font-size: 30px;
+}
+
+.decor-two {
+    top: 55%;
+    right: 4%;
+    font-size: 40px;
+}
+
+.decor-three {
+    top: 75%;
+    left: 5%;
+    font-size: 35px;
+}
+
+.decor-four {
+    top: 35%;
+    right: 2%;
+    font-size: 35px;
+}
+
+/* ANIMATIONS */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-18px) rotate(12deg);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 18px 5%;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    nav {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .hero {
+        flex-direction: column;
+        padding: 55px 7%;
+        text-align: center;
+        gap: 35px;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-image {
+        width: 100%;
+        height: 350px;
+    }
+
+    .mood-section,
+    .quote-section,
+    .history-section {
+        padding: 75px 6%;
+    }
+
+    .mood-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .mood-card {
+        min-height: 145px;
+        padding: 20px 8px;
+    }
+
+    .mood-emoji {
+        font-size: 30px;
+    }
+
+    .quote-card {
+        padding: 45px 22px;
+    }
+
+    .inspiration-section {
+        flex-direction: column;
+        padding: 65px 7%;
+        gap: 35px;
+    }
+
+    .inspiration-image {
+        width: 100%;
+        height: 300px;
+    }
+
+    .history-list {
+        grid-template-columns: 1fr;
+    }
+
+    .closing-section h2 {
+        font-size: 27px;
+    }
+}
+
+@media (max-width: 380px) {
+    .mood-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mood-card small {
+        font-size: 9px;
+    }
+}
+
+/* =================================
+   KANISHANA - RESPONSIVE DESIGN
+   Laptop, Tablet and Mobile
+================================= */
+
+/* Laptops and smaller desktops */
+@media (min-width: 769px) and (max-width: 1200px) {
+
+    header {
+        padding: 20px 5%;
+    }
+
+    .hero {
+        padding: 60px 6%;
+        gap: 35px;
+        min-height: 570px;
+    }
+
+    .hero h1 {
+        font-size: clamp(42px, 5vw, 62px);
+    }
+
+    .hero-image {
+        height: 400px;
+    }
+
+    .mood-section,
+    .quote-section,
+    .history-section {
+        padding: 80px 6%;
+    }
+
+    .inspiration-section {
+        padding: 75px 7%;
+        gap: 40px;
+    }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+
+    header {
+        padding: 18px 4%;
+    }
+
+    nav {
+        gap: 18px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 55px 6%;
+    }
+
+    .hero h1 {
+        font-size: clamp(38px, 7vw, 54px);
+    }
+
+    .hero-image {
+        max-width: 100%;
+    }
+
+    .mood-section h2,
+    .quote-section h2,
+    .history-section h2 {
+        font-size: clamp(28px, 5vw, 38px);
+    }
+
+    .mood-description,
+    .history-description {
+        max-width: 95%;
+        line-height: 1.8;
+    }
+
+    .quote-card {
+        width: 100%;
+    }
+
+    .inspiration-content h2 {
+        font-size: 32px;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    header {
+        padding: 16px 12px;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 45px 20px;
+        gap: 30px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+        line-height: 1.2;
+    }
+
+    .hero-description {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .hero-image {
+        height: 280px;
+        border-radius: 120px 120px 20px 20px;
+    }
+
+    .explore-btn {
+        padding: 13px 23px;
+        font-size: 12px;
+    }
+
+    .mood-section,
+    .quote-section,
+    .history-section {
+        padding: 65px 18px;
+    }
+
+    .mood-section h2,
+    .quote-section h2,
+    .history-section h2 {
+        font-size: 30px;
+        line-height: 1.3;
+    }
+
+    .section-label {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .mood-description {
+        font-size: 12px;
+        margin-bottom: 30px;
+    }
+
+    .mood-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .mood-card {
+        min-width: 0;
+        min-height: 135px;
+        padding: 15px 6px;
+        border-radius: 16px;
+    }
+
+    .mood-emoji {
+        font-size: 29px;
+    }
+
+    .mood-name {
+        font-size: 13px;
+    }
+
+    .mood-card small {
+        font-size: 9px;
+    }
+
+    #selected-mood {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .mood-submit {
+        padding: 14px 24px;
+        font-size: 12px;
+    }
+
+    .quote-card {
+        padding: 35px 18px;
+        margin-top: 30px;
+    }
+
+    .quote-decoration {
+        font-size: 70px;
+        height: 50px;
+    }
+
+    #quote-text {
+        font-size: 23px;
+        line-height: 1.5;
+    }
+
+    #quote-author {
+        font-size: 12px;
+    }
+
+    #generate-btn {
+        padding: 14px 22px;
+        font-size: 11px;
+    }
+
+    .inspiration-section {
+        padding: 55px 20px;
+        gap: 25px;
+    }
+
+    .inspiration-image {
+        height: 250px;
+    }
+
+    .inspiration-content h2 {
+        font-size: 29px;
+    }
+
+    .inspiration-content p {
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .history-list {
+        gap: 15px;
+    }
+
+    .history-card {
+        padding: 22px 18px;
+    }
+
+    .history-card p {
+        font-size: 17px;
+    }
+
+    .closing-section {
+        padding: 60px 20px;
+    }
+
+    .closing-section h2 {
+        font-size: 27px;
+        line-height: 1.4;
+    }
+
+    footer {
+        padding: 28px 15px;
+    }
+}
+
+/* Very small mobile screens */
+@media (max-width: 360px) {
+
+    .logo {
+        font-size: 23px;
+    }
+
+    nav {
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .mood-card {
+        min-height: 125px;
+    }
+
+    .mood-emoji {
+        font-size: 26px;
+    }
+
+    .mood-name {
+        font-size: 12px;
+    }
+
+    #quote-text {
+        font-size: 20px;
+    }
+}
